@@ -3,6 +3,26 @@
 
 This guide documents the root cause and permanent solution for enabling onboard Bluetooth on the **Orange Pi Zero 4** equipped with the **AicSemi AIC8800D80** SDIO/UART combo chip.
 
+## Quick Install
+
+On a Debian-based Orange Pi Zero 4:
+
+```bash
+sudo apt update
+sudo apt install -y git
+git clone https://github.com/wereallmadhereblip/orangepizero4BLEfix.git ~/orangepizero4BLEfix
+cd ~/orangepizero4BLEfix
+sudo bash blefix.sh
+```
+
+Verify Bluetooth is working with:
+
+```bash
+hciconfig -a
+```
+
+Look for `hci1` (or `hci0`) with a non-zero MAC address and `UP RUNNING` state.
+
 ---
 
 ## 1. Problem Overview
